@@ -1,0 +1,19 @@
+name = "club-mate-monitor"
+main = "src/index.js"
+compatibility_date = "2026-03-25"
+
+# Run every hour, on the hour.
+[triggers]
+crons = ["0 * * * *"]
+
+# Non-secret config. The brrr.now token is NOT here — set it as a secret:
+#   wrangler secret put BRRR_TOKEN
+[vars]
+# (no plaintext vars needed; kept for future tuning)
+
+# KV namespace used as a latch so we notify once per restock, not hourly.
+# Create it once, then paste the returned id below:
+#   wrangler kv namespace create STOCK_STATE
+[[kv_namespaces]]
+binding = "STOCK_STATE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
